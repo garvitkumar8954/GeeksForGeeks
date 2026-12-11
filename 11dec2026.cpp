@@ -21,3 +21,26 @@ class Solution {
         
     }
 };
+
+//Longest Subarray With Sum Divisible By K 
+// GeeksforGeeks
+class Solution {
+  public:
+    int longestSubarrayDivK(vector<int>& arr, int k) {
+     unordered_map<int,int>mpp;
+     long long sum=0;
+     mpp[0]=-1;
+     int len=0;
+     for(int i=0;i<arr.size();i++){
+         sum+=1LL*arr[i];
+         int res=((sum%k)+k)%k;
+         if(mpp.find(res)!=mpp.end()){
+             len=max(len,i-mpp[res]);
+         }
+         else{
+             mpp[res]=i;
+         }
+     }
+        return len;
+    }
+};
